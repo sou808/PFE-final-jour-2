@@ -1,0 +1,232 @@
+<!-- propos.component.html — contenu renouvelé -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">Eco<span>Pulse</span></span>
+    </a>
+    <div class="nav-links">
+      <a routerLink="/features">Fonctionnalités</a>
+      <a routerLink="/propos">À propos</a>
+       <a routerLink="/contact">À propos</a>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-outline" (click)="navigateToLogin()">Connexion</button>
+      <button class="btn-primary" (click)="navigateToRegister()">Commencer</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-orb hero-orb--1"></div>
+    <div class="hero-orb hero-orb--2"></div>
+
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Notre engagement
+        </div>
+        <h1>Bâtir un avenir<br><span class="gradient-text">zéro émission nette</span><br>pour toutes les entreprises</h1>
+        <p class="hero-description">
+          EcoPulse rend la décarbonation accessible à toutes les organisations, qu'elles soient PME ou grands groupes, grâce à une technologie précise, simple et alignée sur les standards internationaux.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-large" (click)="navigateToRegister()">
+            Commencer maintenant
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-ghost btn-large" (click)="navigateToContact()">
+            Parler à un expert
+          </button>
+        </div>
+        <div class="hero-trust">
+          <span class="trust-pill">✓ ISO 14064</span>
+          <span class="trust-pill">✓ GHG Protocol</span>
+          <span class="trust-pill">✓ SBTi compatible</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-globe">
+          <svg viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="170" cy="170" r="158" stroke="url(#ringGrad)" stroke-width="1" stroke-dasharray="6 4" opacity="0.4"/>
+            <circle cx="170" cy="170" r="130" fill="url(#globeGrad)" opacity="0.12"/>
+            <circle cx="170" cy="170" r="130" stroke="url(#strokeGrad)" stroke-width="1.5"/>
+            <ellipse cx="170" cy="170" rx="130" ry="40" stroke="#2ecc71" stroke-width="0.8" opacity="0.3"/>
+            <ellipse cx="170" cy="170" rx="130" ry="80" stroke="#2ecc71" stroke-width="0.8" opacity="0.2"/>
+            <line x1="170" y1="40" x2="170" y2="300" stroke="#2ecc71" stroke-width="0.8" opacity="0.3"/>
+            <line x1="40" y1="170" x2="300" y2="170" stroke="#2ecc71" stroke-width="0.8" opacity="0.3"/>
+            <path d="M130 130 Q160 100 200 120 Q220 145 200 165 Q175 185 145 170 Q120 155 130 130Z" fill="#2ecc71" opacity="0.25"/>
+            <path d="M155 195 Q175 182 195 192 Q205 208 190 218 Q170 225 158 213 Q148 202 155 195Z" fill="#27ae60" opacity="0.3"/>
+            <path d="M80 150 Q95 135 115 145 Q125 160 112 172 Q97 178 84 166 Q74 155 80 150Z" fill="#2ecc71" opacity="0.2"/>
+            <circle cx="170" cy="170" r="4" fill="#2ecc71"/>
+            <circle cx="300" cy="170" r="6" fill="#2ecc71" opacity="0.8">
+              <animateTransform attributeName="transform" type="rotate" from="0 170 170" to="360 170 170" dur="8s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="40" cy="170" r="4" fill="#58d68d" opacity="0.6">
+              <animateTransform attributeName="transform" type="rotate" from="180 170 170" to="540 170 170" dur="12s" repeatCount="indefinite"/>
+            </circle>
+            <defs>
+              <radialGradient id="globeGrad" cx="40%" cy="40%">
+                <stop offset="0%" stop-color="#2ecc71"/>
+                <stop offset="100%" stop-color="#1a5e36"/>
+              </radialGradient>
+              <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2ecc71" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#27ae60" stop-opacity="0.3"/>
+              </linearGradient>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2ecc71"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="stat-bubble stat-bubble--1">
+          <div class="stat-bubble-icon">📉</div>
+          <div>
+            <div class="stat-bubble-value">−42%</div>
+            <div class="stat-bubble-label">réduction moyenne 3 ans</div>
+          </div>
+        </div>
+        <div class="stat-bubble stat-bubble--2">
+          <div class="stat-bubble-icon">🏢</div>
+          <div>
+            <div class="stat-bubble-value">3 100+</div>
+            <div class="stat-bubble-label">organisations actives</div>
+          </div>
+        </div>
+        <div class="stat-bubble stat-bubble--3">
+          <div class="stat-bubble-icon">🌿</div>
+          <div>
+            <div class="stat-bubble-value">Net Zéro</div>
+            <div class="stat-bubble-label">trajectoires certifiées</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== COMPANY ===== -->
+  <section class="company-section">
+    <div class="section-container">
+      <div class="company-layout">
+        <div class="company-left">
+          <div class="company-logo-block">
+            <div class="xv-logo">X&V</div>
+            <div class="xv-ring"></div>
+          </div>
+          <div class="xv-tagline">Electronics · Greentech · Impact</div>
+          <div class="xv-stats">
+            <div class="xv-stat">
+              <span class="xv-stat-val">2016</span>
+              <span class="xv-stat-lbl">Fondée en</span>
+            </div>
+            <div class="xv-stat">
+              <span class="xv-stat-val">40+</span>
+              <span class="xv-stat-lbl">Experts</span>
+            </div>
+            <div class="xv-stat">
+              <span class="xv-stat-val">Net 0</span>
+              <span class="xv-stat-lbl">Objectif 2035</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="company-right">
+          <div class="section-eyebrow">Qui sommes-nous</div>
+          <h2 class="section-title" style="text-align:left; margin-bottom: 1.5rem;">
+            À propos de<br><span class="gradient-text">X&V Electronics</span>
+          </h2>
+          <p>
+            Fondée en 2016, <strong>X&V Electronics</strong> est une entreprise technologique engagée dans la conception de solutions numériques à impact positif. Notre conviction : la donnée bien utilisée est le premier levier de la transition écologique.
+          </p>
+          <p>
+            EcoPulse est notre réponse aux enjeux climatiques des organisations modernes. Conçu avec des experts en comptabilité carbone, en conformité réglementaire et en intelligence artificielle, il aide chaque entreprise à mesurer exactement ce qu'elle émet — et à agir concrètement pour réduire son empreinte.
+          </p>
+          <div class="company-values">
+            <div class="value-chip">🌱 Impact réel</div>
+            <div class="value-chip">🔍 Transparence</div>
+            <div class="value-chip">⚙️ Rigueur scientifique</div>
+            <div class="value-chip">🤝 Accessibilité</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="section-container cta-inner">
+      <div class="cta-icon-big">🌿</div>
+      <h2>Votre trajectoire<br>Net Zéro commence ici</h2>
+      <p>Mesurez, planifiez et réduisez vos émissions avec EcoPulse dès aujourd'hui.</p>
+      <div class="cta-buttons">
+        <button class="btn-primary btn-large" (click)="navigateToRegister()">
+          Démarrer gratuitement
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-outline-light btn-large" (click)="navigateToContact()">
+          Parler à un expert
+        </button>
+      </div>
+      <div class="cta-certs">
+        <span>ISO 14064</span>
+        <span>GHG Protocol</span>
+        <span>ADEME</span>
+        <span>SBTi</span>
+        <span>CSRD</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🌿 EcoPulse</div>
+      <p>Piloter la décarbonation, simplement.</p>
+      <div class="footer-certs">
+        <span>ISO 14064</span>
+        <span>GHG Protocol</span>
+        <span>SBTi</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Produit</h4>
+        <a routerLink="/features">Fonctionnalités</a>
+        <a href="#">Tarifs</a>
+        <a href="#">Intégrations</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <a routerLink="/propos">À propos</a>
+        <a href="#">Documentation</a>
+        <a href="#">Cas clients</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">RGPD</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 EcoPulse — X&V Electronics · Fait avec 💚 pour la planète</p>
+  </div>
+</footer>

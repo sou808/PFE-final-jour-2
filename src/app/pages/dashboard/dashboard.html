@@ -1,0 +1,1392 @@
+<div class="layout">
+
+  <!-- ══ GLOSSAIRE ══ -->
+  <div class="gloss-overlay" (click)="closeGlossary()" *ngIf="showGlossary">
+    <div class="gloss-panel" (click)="$event.stopPropagation()">
+      <div class="gloss-header">
+        <div class="gloss-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Glossaire carbone
+        </div>
+        <button class="gloss-close" (click)="closeGlossary()">✕</button>
+      </div>
+      <div class="gloss-body">
+        <div class="gloss-item">
+          <div class="gloss-term">GHG Protocol</div>
+          <div class="gloss-def">Standard international de comptabilité des émissions GES (WRI/WBCSD). Référence mondiale.</div>
+          <a class="gloss-link" href="https://ghgprotocol.org" target="_blank">ghgprotocol.org ↗</a>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">Scope 1 — Émissions directes</div>
+          <div class="gloss-def">Sources détenues ou contrôlées : carburant, chaudières, procédés industriels.</div>
+          <div class="gloss-ex">Ex : kérosène d'un avion, diesel d'un camion</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">Scope 2 — Énergie achetée</div>
+          <div class="gloss-def">Électricité, chaleur, vapeur consommées et achetées à l'extérieur.</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">Scope 3 — Chaîne de valeur</div>
+          <div class="gloss-def">Toutes les émissions indirectes (fabrication, transport, fin de vie).</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">tCO₂e</div>
+          <div class="gloss-def">Tonne équivalent CO₂ — unité standard des gaz à effet de serre.</div>
+        </div>
+        <div class="gloss-item">
+          <div class="gloss-term">ADEME Base Carbone®</div>
+          <div class="gloss-def">Base française des facteurs d'émission, version 2024 utilisée dans EcoPulse.</div>
+          <a class="gloss-link" href="https://base-empreinte.ademe.fr" target="_blank">base-empreinte.ademe.fr ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TOASTS ══ -->
+  <div class="toast-stack" aria-live="polite">
+    <div *ngFor="let t of toasts; trackBy:trackById"
+         class="toast toast-{{t.type}}"
+         (click)="dismissToast(t.id)"
+         role="alert">
+      <span class="toast-dot"></span>
+      <span>{{t.message}}</span>
+      <button (click)="dismissToast(t.id)">×</button>
+    </div>
+  </div>
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <div class="sb-logo">
+      <div class="sb-leaf">🌿</div>
+      <span class="sb-brand">Eco<em>Pulse</em></span>
+    </div>
+    <div class="sb-user">
+      <div class="sb-av">{{getInitials(currentUser.name||'')}}</div>
+      <div class="sb-user-info">
+        <div class="sb-uname">{{currentUser.name}}</div>
+        <div class="sb-urole">{{currentUser.companyName||currentUser.emailContact}}</div>
+      </div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-nav-label">Navigation</div>
+      <button class="sb-link" [class.active]="activeView==='welcome'" (click)="setView('welcome')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Accueil</span>
+      </button>
+      <button class="sb-link" [class.active]="activeView==='history'" (click)="setView('history')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Historique</span>
+        <span class="sb-badge" *ngIf="historyTotal>0">{{historyTotal}}</span>
+      </button>
+      <button class="sb-link" [class.active]="activeView==='analytics'" (click)="setView('analytics')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>Analytics</span>
+      </button>
+      <button class="sb-link" [class.active]="activeView==='profile'" (click)="setView('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+    <div class="sb-glossary">
+      <div class="sbg-header" (click)="openGlossary()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Glossaire carbone</span>
+        <svg class="sbg-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </div>
+      <div class="sbg-items">
+        <div class="sbg-item"><span class="sbg-tag">Scope 1</span><span>Émissions directes</span></div>
+        <div class="sbg-item"><span class="sbg-tag">Scope 2</span><span>Énergie achetée</span></div>
+        <div class="sbg-item"><span class="sbg-tag">Scope 3</span><span>Chaîne de valeur</span></div>
+        <div class="sbg-item"><span class="sbg-tag">tCO₂e</span><span>Tonne équiv. CO₂</span></div>
+      </div>
+    </div>
+    <button class="sb-logout" (click)="logout()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Déconnexion
+    </button>
+  </aside>
+
+  <!-- ══════════════════════════════════ MAIN ══════════════════════════════════ -->
+  <main class="main">
+
+    <!-- ═══════════════════════ VUE : ACCUEIL ═══════════════════════ -->
+    <ng-container *ngIf="activeView==='welcome'">
+      <div class="welcome-hero">
+        <div class="wh-blob b1"></div>
+        <div class="wh-blob b2"></div>
+        <div class="wh-content">
+          <div class="wh-greeting">Bonjour, <strong>{{firstName}}</strong> 👋</div>
+          <h1 class="wh-title">Bienvenue sur <span class="wh-brand">EcoPulse</span></h1>
+          <p class="wh-desc">Mesurez, analysez et réduisez l'empreinte carbone de votre organisation en quelques clics.
+            Nos calculs sont basés sur la <strong>Base Carbone® ADEME 2024</strong> et le standard
+            <strong>GHG Protocol</strong> (Scopes 1, 2 &amp; 3).</p>
+          <div class="wh-stats" *ngIf="totalCalcs>0">
+            <div class="ws-item">
+              <span class="ws-n">{{totalCalcs}}</span>
+              <span class="ws-l">Calculs réalisés</span>
+            </div>
+            <div class="ws-sep"></div>
+            <div class="ws-item">
+              <span class="ws-n">{{analytics.totalEmissions|number:'1.1-1'}}</span>
+              <span class="ws-l">tCO₂e cumulées</span>
+            </div>
+            <div class="ws-sep"></div>
+            <div class="ws-item">
+              <span class="ws-n">{{analytics.greenRatio|number:'1.0-0'}}%</span>
+              <span class="ws-l">en zone verte</span>
+            </div>
+          </div>
+        </div>
+        <div class="wh-visual">
+          <div class="wh-ring r1"></div>
+          <div class="wh-ring r2"></div>
+          <div class="wh-ring r3"></div>
+          <div class="wh-icon-center">🌿</div>
+        </div>
+      </div>
+
+      <div class="how-it-works">
+        <div class="hiw-title">Comment ça marche ?</div>
+        <div class="hiw-steps">
+          <div class="hiw-step">
+            <div class="hiw-num">1</div>
+            <div class="hiw-ic">🏭</div>
+            <div class="hiw-lbl">Choisissez un secteur</div>
+            <p>Aéronautique, Transport, Santé…</p>
+          </div>
+          <div class="hiw-arrow">→</div>
+          <div class="hiw-step">
+            <div class="hiw-num">2</div>
+            <div class="hiw-ic">⚙️</div>
+            <div class="hiw-lbl">Sélectionnez l'équipement</div>
+            <p>Modèle, catégorie, quantité</p>
+          </div>
+          <div class="hiw-arrow">→</div>
+          <div class="hiw-step">
+            <div class="hiw-num">3</div>
+            <div class="hiw-ic">📊</div>
+            <div class="hiw-lbl">Obtenez vos résultats</div>
+            <p>Émissions + recommandations IA</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-h">
+        <h2>Démarrer un calcul</h2>
+        <span class="sec-meta">Sélectionnez un secteur d'activité</span>
+      </div>
+
+      <div class="sec-grid" *ngIf="!sectorsLoading; else skel">
+        <button class="sec-card" *ngFor="let s of sectors; trackBy:trackById"
+                (click)="openSectorCalculator(s)">
+          <div class="sec-top">
+            <span class="sec-icon">{{s.icon}}</span>
+            <div class="sec-tags">
+              <span *ngFor="let sc of s.scopes" class="stag stag-{{sc.scopeNumber}}">{{sc.label}}</span>
+            </div>
+          </div>
+          <div class="sec-name">{{s.name}}</div>
+          <div class="sec-desc">{{s.description|slice:0:90}}…</div>
+          <div class="sec-cta">
+            Calculer
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+      <ng-template #skel>
+        <div class="sec-grid">
+          <div class="sec-skel" *ngFor="let i of [1,2,3]"></div>
+        </div>
+      </ng-template>
+
+      <div *ngIf="recentCalcs.length>0" style="margin-top:32px">
+        <div class="sec-h">
+          <h2>Calculs récents</h2>
+          <button class="btn btn-g btn-sm" (click)="setView('history')">Voir tout →</button>
+        </div>
+        <div class="rec-grid">
+          <div class="rec-card" *ngFor="let h of recentCalcs"
+               (click)="openHistoryModal(h)" style="cursor:pointer">
+            <div class="rec-top">
+              <span class="rec-sect">{{h.sectorName}}</span>
+              <span class="rec-date">{{h.calculatedAt|date:'dd/MM/yy'}}</span>
+            </div>
+            <div class="rec-eq">{{h.equipmentName}}</div>
+            <div class="rec-scopes">
+              <div class="rs rs1"><span>S1</span>{{h.scope1|number:'1.1-1'}}</div>
+              <div class="rs rs2"><span>S2</span>{{h.scope2|number:'1.1-1'}}</div>
+              <div class="rs rs3"><span>S3</span>{{h.scope3|number:'1.1-1'}}</div>
+            </div>
+            <div class="rec-tot">{{h.total|number:'1.2-2'}} <em>tCO₂e</em></div>
+            <span class="zpill zpill-{{getHistoryZone(h)}}">
+              {{getHistoryZone(h)==='green'?'🟢 Sobre':getHistoryZone(h)==='yellow'?'🟡 Standard':'🔴 Critique'}}
+            </span>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- ═══════════════════════ VUE : CALCULATEUR ═══════════════════════ -->
+    <ng-container *ngIf="activeView==='calculator' && hasCalcSector">
+      <div class="ctop">
+        <button class="btn btn-g btn-sm" (click)="backToHome()">← Retour</button>
+        <div class="ctop-mid">
+          <span class="ctop-icon">{{calcSector.icon}}</span>
+          <div>
+            <div class="ctop-name">{{calcSector.name}}</div>
+            <div class="ctop-sub">GHG Protocol · Scopes 1, 2, 3</div>
+          </div>
+        </div>
+        <div class="stepper">
+          <div class="stp-meta">Étape {{calcStep}}/4</div>
+          <div class="stp-bar">
+            <div class="stp-fill" [style.width.%]="stepProgressPct"></div>
+          </div>
+          <div class="stp-row">
+            <button *ngFor="let s of [1,2,3,4]"
+                    class="stp-btn"
+                    [class.done]="isStepDone(s)"
+                    [class.act]="calcStep===s"
+                    [class.lnk]="isStepClickable(s)&&calcStep!==s"
+                    [disabled]="!isStepClickable(s)"
+                    (click)="goToStep(s)">
+              <span class="stp-dot">{{isStepDone(s)?'✓':s}}</span>
+              <em>{{['Modèle','Scopes','Données','Résultats'][s-1]}}</em>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════ ÉTAPE 1 : MODÈLE (cartes V2 identiques à l'admin) ══════════ -->
+      <div *ngIf="calcStep<=1||(calcStep>=1&&!hasCalcEquipment)" class="sw">
+        <div class="sc">
+          <div class="sc-head">
+            <span class="sn">1</span>
+            <div>
+              <strong>Sélection du modèle</strong>
+              <span>Catégorie → Modèle à évaluer</span>
+            </div>
+          </div>
+
+          <!-- Onglets catégories -->
+          <div class="cattabs">
+            <button *ngFor="let c of getCategories()"
+                    class="ctab"
+                    [class.on]="selectedCategory===c"
+                    (click)="selectCategory(c)">
+              {{c}}
+            </button>
+          </div>
+
+          <!-- Barre de recherche + filtre fabricant -->
+          <div class="eqs" *ngIf="selectedCategory">
+            <div class="eqs-in">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.35-4.35"/>
+              </svg>
+              <input type="search" [(ngModel)]="equipmentSearch" placeholder="Rechercher…">
+              <button *ngIf="equipmentSearch" (click)="clearEquipmentSearch()">×</button>
+            </div>
+            <select [(ngModel)]="selectedManufacturer">
+              <option value="">Tous fabricants</option>
+              <option *ngFor="let m of getManufacturers()" [value]="m">{{m}}</option>
+            </select>
+            <span class="eqs-count">
+              <strong>{{filteredEquipmentCount}}</strong>/{{totalEquipmentCount}}
+            </span>
+          </div>
+
+          <!-- ✅ GRILLE CARTES V2 (identique à l'admin) -->
+          <div class="eqgrid-v2" *ngIf="selectedCategory">
+            <ng-container *ngIf="getFilteredEquipments().length > 0; else noEq">
+              <div class="equipment-card-v2"
+                   *ngFor="let eq of getFilteredEquipments()"
+                   [class.on]="hasCalcEquipment && calcEquipment.id === eq.id">
+
+                <!-- En-tête nom + constructeur -->
+                <div class="eq-card-top">
+                  <div class="eq-card-identity">
+                    <div class="eq-card-name">{{ eq.name }}</div>
+                    <div class="eq-card-manufacturer">{{ eq.manufacturer | uppercase }}</div>
+                  </div>
+                </div>
+
+                <!-- Séparateur -->
+                <div class="eq-divider"></div>
+
+                <!-- Famille -->
+                <div class="eq-spec-row" *ngIf="eq.family">
+                  <span class="eq-spec-icon">🏗️</span>
+                  <span class="eq-spec-label">Famille</span>
+                  <span class="eq-spec-value">{{ eq.family }}</span>
+                </div>
+
+                <!-- Catégorie -->
+                <div class="eq-spec-row">
+                  <span class="eq-spec-icon">📐</span>
+                  <span class="eq-spec-label">Catégorie</span>
+                  <span class="eq-spec-value">{{ eq.category }}</span>
+                </div>
+
+                <!-- Sous-catégorie -->
+                <div class="eq-spec-row" *ngIf="eq.subcategory">
+                  <span class="eq-spec-icon">🔖</span>
+                  <span class="eq-spec-label">Sous-catégorie</span>
+                  <span class="eq-spec-value">{{ eq.subcategory }}</span>
+                </div>
+
+                <!-- Specs dynamiques (max 4) -->
+                <div class="eq-spec-row"
+                     *ngFor="let spec of (eq.specs || []) | slice:0:4">
+                  <span class="eq-spec-icon">{{ spec.icon || '📌' }}</span>
+                  <span class="eq-spec-label">{{ spec.label }}</span>
+                  <span class="eq-spec-value">{{ spec.value }}</span>
+                </div>
+
+                <!-- Note approximative -->
+                <div class="eq-spec-row eq-approx-note" *ngIf="eq.approxNote">
+                  <span class="eq-spec-icon">ℹ️</span>
+                  <span class="eq-spec-label" style="font-size:11px;font-style:italic;color:var(--tx3)">
+                    {{ eq.approxNote }}
+                  </span>
+                </div>
+
+                <!-- Bouton sélection -->
+                <button class="eq-select-btn" (click)="onEquipmentSelect(eq)">
+                  <span *ngIf="!(hasCalcEquipment && calcEquipment.id === eq.id)">
+                    Sélectionner ce modèle
+                  </span>
+                  <span *ngIf="hasCalcEquipment && calcEquipment.id === eq.id">
+                    ✓ Sélectionné
+                  </span>
+                </button>
+
+              </div>
+            </ng-container>
+            <ng-template #noEq>
+              <div class="empty-st" style="grid-column:1/-1">
+                <p>🔍 Aucun équipement trouvé.</p>
+              </div>
+            </ng-template>
+          </div>
+
+          <div class="empty-st" *ngIf="!selectedCategory">
+            <p>{{calcSector.icon}} Choisissez une catégorie ci-dessus.</p>
+          </div>
+        </div>
+
+        <div class="sa" *ngIf="hasCalcEquipment">
+          <span class="sel-badge">✓ {{calcEquipment.name}}</span>
+          <button class="btn btn-p" (click)="calcStep=2">Scopes &amp; quantité →</button>
+        </div>
+      </div>
+
+      <!-- ══════════ ÉTAPE 2 : SCOPES ══════════ -->
+      <div *ngIf="calcStep===2&&hasCalcEquipment" class="sw">
+        <div class="sc">
+          <div class="sc-head">
+            <span class="sn">2</span>
+            <div>
+              <strong>Scopes &amp; Quantité</strong>
+              <span>
+                Périmètres GHG Protocol
+                <button class="help-inline" (click)="openGlossary()">Qu'est-ce que c'est ?</button>
+              </span>
+            </div>
+          </div>
+          <div class="mpill">
+            <span>{{calcSector.icon}}</span>
+            <strong>{{calcEquipment.name}}</strong>
+            <button class="btn btn-g btn-sm" (click)="calcStep=1">Changer</button>
+          </div>
+          <div class="scope-explain">
+            <div class="scope-explain-item se1">
+              <div class="se-key">Scope 1</div>
+              <div class="se-desc">Émissions <strong>directes</strong> de vos équipements</div>
+            </div>
+            <div class="scope-explain-item se2">
+              <div class="se-key">Scope 2</div>
+              <div class="se-desc">Énergie <strong>achetée</strong> — électricité, chaleur</div>
+            </div>
+            <div class="scope-explain-item se3">
+              <div class="se-key">Scope 3</div>
+              <div class="se-desc">Chaîne de valeur <strong>amont</strong> — fabrication, transport</div>
+            </div>
+          </div>
+          <div class="scgrid">
+            <label class="sccheck" [class.on]="isScopeSelected(i)"
+                   *ngFor="let sc of calcSector.scopes; let i=index">
+              <input type="checkbox" [checked]="isScopeSelected(i)" (change)="toggleScope(i)">
+              <div class="scdot sd{{i+1}}"></div>
+              <div>
+                <div class="sclbl">{{sc.label}}</div>
+                <div class="sctit">{{sc.title}}</div>
+                <code>{{sc.formula}}</code>
+              </div>
+            </label>
+          </div>
+          <div class="qty-row">
+            <span class="qty-label">Nombre d'équipements</span>
+            <button class="qbtn" (click)="changeQuantity(-10)">−10</button>
+            <button class="qbtn" (click)="changeQuantity(-1)">−1</button>
+            <div class="qval">{{calcQuantity}}<small>{{calcSector.unitLabel||'unité(s)'}}</small></div>
+            <button class="qbtn" (click)="changeQuantity(1)">+1</button>
+            <button class="qbtn" (click)="changeQuantity(10)">+10</button>
+          </div>
+        </div>
+        <div class="sa">
+          <button class="btn btn-g" (click)="calcStep=1">← Retour</button>
+          <button class="btn btn-p" [disabled]="!anyScopeSelected()" (click)="calcStep=3">
+            Données →
+          </button>
+        </div>
+      </div>
+
+      <!-- ══════════ ÉTAPE 3 : DONNÉES ══════════ -->
+      <div *ngIf="calcStep===3&&hasCalcEquipment" class="sw">
+        <div class="sc">
+          <div class="sc-head">
+            <span class="sn">3</span>
+            <div>
+              <strong>Paramètres de calcul</strong>
+              <span>Valeurs pré-remplies ADEME 2024</span>
+            </div>
+          </div>
+          <div class="mpill">
+            <span>{{calcSector.icon}}</span>
+            <strong>{{calcEquipment.name}} × {{calcQuantity}}</strong>
+            <button class="btn btn-g btn-sm" (click)="calcStep=2">Modifier</button>
+          </div>
+          <div class="ademe-tip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" width="14" height="14">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span>Valeurs par défaut issues de la <strong>Base Carbone® ADEME 2024</strong>.
+              Remplacez-les par vos données réelles.</span>
+          </div>
+          <div class="pgrid">
+            <div class="param" *ngFor="let v of getCalcVariables()">
+              <label [attr.for]="'p-'+v.key"><code>{{v.key}}</code></label>
+              <input [id]="'p-'+v.key" type="number"
+                     [value]="calcInputs[v.key]"
+                     (change)="calcInputs[v.key]=+$any($event.target).value;calcResults=null"
+                     step="any">
+              <small>{{v.description||v.desc}}</small>
+            </div>
+          </div>
+        </div>
+        <div class="sa">
+          <button class="btn btn-g" (click)="calcStep=2">← Retour</button>
+          <button class="btn btn-p btn-lg"
+                  (click)="calculate()"
+                  [disabled]="calcLoading||!anyScopeSelected()">
+            <ng-container *ngIf="!calcLoading">
+              {{hasCalcResults?'🔄 Recalculer':'🌿 Calculer l\'empreinte'}}
+            </ng-container>
+            <ng-container *ngIf="calcLoading">
+              <span class="spin"></span> Calcul en cours…
+            </ng-container>
+          </button>
+        </div>
+      </div>
+
+      <!-- ══════════ ÉTAPE 4 : RÉSULTATS ══════════ -->
+      <div *ngIf="calcStep===4&&hasCalcResults" class="sw rw rx-wrap">
+
+        <div class="rx-hero">
+          <div class="rx-hero-top">
+            <div class="rx-hero-eq">
+              <div class="rx-hero-ic">{{calcSector.icon}}</div>
+              <div>
+                <div class="rx-hero-name">{{calcEquipment.name}}</div>
+                <div class="rx-hero-meta">
+                  {{calcSector.name}} · {{calcQuantity}} {{calcSector.unitLabel||'unité(s)'}} · sur 1 an
+                </div>
+              </div>
+            </div>
+            <span class="rx-zone-badge {{totalZone}}">
+              {{zoneMeaning(totalZone).emoji}} {{zoneMeaning(totalZone).title}}
+            </span>
+          </div>
+          <div class="rx-hero-total">
+            <span class="rx-hero-num">{{resTotal|number:'1.2-2'}}</span>
+            <span class="rx-hero-unit">tonnes de CO₂e</span>
+            <span class="rx-hero-trend"
+                  *ngIf="trendPercent!==0"
+                  [class.up]="trendPercent>0"
+                  [class.dn]="trendPercent<0">
+              {{trendPercent>0?'▲ +':'▼ '}}{{Math.abs(trendPercent).toFixed(1)}} % vs dernier calcul
+            </span>
+          </div>
+        </div>
+
+        <div class="rx-meaning">
+          <span class="rm-ic">💡</span>
+          <div>
+            <h3>En clair, qu'est-ce que ça représente ?</h3>
+            <p>Cet équipement émet l'équivalent de <b>{{resTotal|number:'1.2-2'}} tonnes de CO₂</b>
+              par an — soit environ <b>{{getEquivalents().homes|number}} foyers français</b>
+              chauffés sur la même période.</p>
+            <span class="rm-tag {{totalZone}}">
+              {{zoneMeaning(totalZone).emoji}} {{zoneMeaning(totalZone).text}}
+            </span>
+          </div>
+        </div>
+
+        <div class="rx-sub">
+          Pour mieux visualiser <small>Ces émissions, c'est comme…</small>
+        </div>
+        <div class="rx-equivs">
+          <div class="rx-eq">
+            <div class="ee">🌳</div>
+            <div class="ev">{{getEquivalents().trees|number}}</div>
+            <div class="el">arbres pour absorber ce CO₂ en 1 an</div>
+          </div>
+          <div class="rx-eq">
+            <div class="ee">🚗</div>
+            <div class="ev">{{getEquivalents().carKm|number}}</div>
+            <div class="el">km en voiture thermique</div>
+          </div>
+          <div class="rx-eq">
+            <div class="ee">🏠</div>
+            <div class="ev">{{getEquivalents().homes|number}}</div>
+            <div class="el">foyers chauffés pendant 1 an</div>
+          </div>
+          <div class="rx-eq">
+            <div class="ee">✈️</div>
+            <div class="ev">{{getEquivalents().flights|number}}</div>
+            <div class="el">vols Paris–New York</div>
+          </div>
+        </div>
+
+        <div class="rx-sub">
+          D'où viennent ces émissions ?
+          <small>Réparties en 3 scopes du standard GHG Protocol</small>
+        </div>
+
+        <div class="rx-scopes">
+          <!-- Scope 1 -->
+          <div class="rx-scope s1" *ngIf="isScopeSelected(0)">
+            <div class="rs-top">
+              <div class="rs-ic">{{scopePlain(0).emoji}}</div>
+              <div class="rs-titles">
+                <div class="rs-tag">Scope 1 · {{scopePlain(0).tag}}</div>
+                <div class="rs-name">
+                  {{calcSector.scopes[0]?.title}}
+                  <span class="rs-chip {{getScopeZone(0)}}">
+                    {{zoneMeaning(getScopeZone(0)).emoji}} {{zoneShort(getScopeZone(0))}}
+                  </span>
+                </div>
+              </div>
+              <div class="rs-val"><b>{{resScope1|number:'1.2-2'}}</b><span>tCO₂e</span></div>
+            </div>
+            <p class="rs-plain" [innerHTML]="scopePlain(0).plain"></p>
+            <div class="rs-bar"><div class="rs-fill" [style.width.%]="resPct1"></div></div>
+            <div class="rs-pct">{{resPct1|number:'1.0-0'}} % du total</div>
+          </div>
+
+          <!-- Scope 2 -->
+          <div class="rx-scope s2" *ngIf="isScopeSelected(1)">
+            <div class="rs-top">
+              <div class="rs-ic">{{scopePlain(1).emoji}}</div>
+              <div class="rs-titles">
+                <div class="rs-tag">Scope 2 · {{scopePlain(1).tag}}</div>
+                <div class="rs-name">
+                  {{calcSector.scopes[1]?.title}}
+                  <span class="rs-chip {{getScopeZone(1)}}">
+                    {{zoneMeaning(getScopeZone(1)).emoji}} {{zoneShort(getScopeZone(1))}}
+                  </span>
+                </div>
+              </div>
+              <div class="rs-val"><b>{{resScope2|number:'1.2-2'}}</b><span>tCO₂e</span></div>
+            </div>
+            <p class="rs-plain" [innerHTML]="scopePlain(1).plain"></p>
+            <div class="rs-bar"><div class="rs-fill" [style.width.%]="resPct2"></div></div>
+            <div class="rs-pct">{{resPct2|number:'1.0-0'}} % du total</div>
+          </div>
+
+          <!-- Scope 3 -->
+          <div class="rx-scope s3" *ngIf="isScopeSelected(2)">
+            <div class="rs-top">
+              <div class="rs-ic">{{scopePlain(2).emoji}}</div>
+              <div class="rs-titles">
+                <div class="rs-tag">Scope 3 · {{scopePlain(2).tag}}</div>
+                <div class="rs-name">
+                  {{calcSector.scopes[2]?.title}}
+                  <span class="rs-chip {{getScopeZone(2)}}">
+                    {{zoneMeaning(getScopeZone(2)).emoji}} {{zoneShort(getScopeZone(2))}}
+                  </span>
+                </div>
+              </div>
+              <div class="rs-val"><b>{{resScope3|number:'1.2-2'}}</b><span>tCO₂e</span></div>
+            </div>
+            <p class="rs-plain" [innerHTML]="scopePlain(2).plain"></p>
+            <div class="rs-bar"><div class="rs-fill" [style.width.%]="resPct3"></div></div>
+            <div class="rs-pct">{{resPct3|number:'1.0-0'}} % du total</div>
+          </div>
+        </div>
+
+        <div class="rx-split" *ngIf="resTotal>0">
+          <div class="sp-lbl">Répartition visuelle</div>
+          <div class="sp-bar">
+            <i class="b1" [style.width.%]="resPct1" *ngIf="isScopeSelected(0)"></i>
+            <i class="b2" [style.width.%]="resPct2" *ngIf="isScopeSelected(1)"></i>
+            <i class="b3" [style.width.%]="resPct3" *ngIf="isScopeSelected(2)"></i>
+          </div>
+          <div class="sp-leg">
+            <span *ngIf="isScopeSelected(0)">
+              <i class="d1"></i>Scope 1 — {{resPct1|number:'1.0-0'}} % ({{resScope1|number:'1.2-2'}} t)
+            </span>
+            <span *ngIf="isScopeSelected(1)">
+              <i class="d2"></i>Scope 2 — {{resPct2|number:'1.0-0'}} % ({{resScope2|number:'1.2-2'}} t)
+            </span>
+            <span *ngIf="isScopeSelected(2)">
+              <i class="d3"></i>Scope 3 — {{resPct3|number:'1.0-0'}} % ({{resScope3|number:'1.2-2'}} t)
+            </span>
+          </div>
+        </div>
+
+        <!-- Section IA -->
+        <div class="rx-ai" *ngIf="aiLoading||aiRecommendations||aiError">
+          <ng-container *ngIf="aiLoading">
+            <div class="rai-head">
+              <span class="rai-bdg">🤖 IA</span>
+              <div class="rai-titles">
+                <h3>Analyse en cours…</h3>
+                <p>LLaMA 3.3 · Groq Cloud · ADEME + GHG Protocol</p>
+              </div>
+            </div>
+            <div class="ai-skel">
+              <div style="width:88%"></div>
+              <div style="width:64%"></div>
+              <div style="width:76%"></div>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="!aiLoading&&aiError&&!aiRecommendations">
+            <div class="rai-head">
+              <span class="rai-bdg">⚠️</span>
+              <div class="rai-titles">
+                <h3>Analyse indisponible</h3>
+                <p>{{aiError}}</p>
+              </div>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="!aiLoading&&aiRecommendations">
+            <div class="rai-head">
+              <span class="rai-bdg">🤖 IA</span>
+              <div class="rai-titles">
+                <h3>Comment réduire ces émissions ?</h3>
+                <p>LLaMA 3.3 · ADEME &amp; GHG Protocol
+                  <span *ngIf="aiRecommendations.scopeDominant">
+                    · <b>{{getScopeLabel(aiRecommendations.scopeDominant)}}</b> dominant
+                  </span>
+                </p>
+              </div>
+              <span class="rai-urg {{aiRecommendations.urgency}}">
+                {{getUrgencyLabel(aiRecommendations.urgency)}}
+              </span>
+            </div>
+            <span class="rai-saved">💾 Sauvegardées avec ce calcul</span>
+            <p class="rai-sum">{{aiRecommendations.summary}}</p>
+            <div class="rai-bench" *ngIf="aiRecommendations.benchmark">
+              📊 {{aiRecommendations.benchmark}}
+            </div>
+            <div class="rai-list">
+              <div class="rai-rec {{action.priority}}"
+                   *ngFor="let action of aiRecommendations.recommendations; let i=index">
+                <div class="rr-top">
+                  <span class="rr-n">{{i+1}}</span>
+                  <span class="rr-scope">{{getScopeLabel(action.scope)}}</span>
+                  <span class="rr-title">{{action.title}}</span>
+                  <span class="rr-gain" *ngIf="action.estimatedGain">{{action.estimatedGain}}</span>
+                </div>
+                <p class="rr-desc">{{action.description}}</p>
+                <div class="rr-foot">
+                  <span *ngIf="action.source">📚 {{action.source}}</span>
+                  <span class="tf" *ngIf="action.timeframe">⏱ {{action.timeframe}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="rai-foot">
+              ℹ️ Analyse indicative · LLaMA 3.3 · ADEME · GHG Protocol · CORSIA
+            </div>
+          </ng-container>
+        </div>
+
+        <div class="rx-actions">
+          <div class="grp">
+            <button class="rxbtn" (click)="goBackToModify()">✏️ Modifier</button>
+            <button class="rxbtn" (click)="calcStep=1">⇄ Autre modèle</button>
+            <button class="rxbtn pdf" (click)="exportResultsPdf()" [disabled]="pdfExporting">
+              <ng-container *ngIf="!pdfExporting">📄 PDF</ng-container>
+              <ng-container *ngIf="pdfExporting"><span class="spin"></span></ng-container>
+            </button>
+          </div>
+          <div class="grp">
+            <button class="rxbtn" (click)="backToHome()">Retour à l'accueil</button>
+            <button class="rxbtn primary" (click)="setView('history')">📋 Voir l'historique</button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- ═══════════════════════ VUE : HISTORIQUE ═══════════════════════ -->
+    <ng-container *ngIf="activeView==='history'">
+      <header class="ph">
+        <div>
+          <h1>Mon historique</h1>
+          <p>{{historyTotal}} résultat(s) · Cliquez sur une carte pour les détails et recommandations IA</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="btn btn-p btn-sm" (click)="setView('welcome')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.5" width="13" height="13">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Nouveau calcul
+          </button>
+          <button class="btn btn-danger btn-sm"
+                  *ngIf="history.length>0" (click)="clearHistory()">
+            🗑 Tout effacer
+          </button>
+        </div>
+      </header>
+
+      <!-- Filtres -->
+      <div class="filters">
+        <div class="frow">
+          <div class="ff">
+            <label>Depuis</label>
+            <input type="date" [(ngModel)]="historyDateFrom" (change)="applyDateFilter()">
+          </div>
+          <div class="ff">
+            <label>Jusqu'au</label>
+            <input type="date" [(ngModel)]="historyDateTo" (change)="applyDateFilter()">
+          </div>
+          <div class="ff">
+            <label>Secteur</label>
+            <select [(ngModel)]="historySector" (change)="applyDateFilter()">
+              <option value="">Tous</option>
+              <option *ngFor="let s of sectors" [value]="s.name">{{s.name}}</option>
+            </select>
+          </div>
+          <button class="btn btn-g btn-sm" (click)="resetFilters()">Réinitialiser</button>
+        </div>
+        <div class="ftags" *ngIf="historyDateFrom||historyDateTo||historySector">
+          <span class="ftag" *ngIf="historyDateFrom">
+            📅 {{historyDateFrom}}
+            <button (click)="historyDateFrom='';applyDateFilter()">×</button>
+          </span>
+          <span class="ftag" *ngIf="historyDateTo">
+            → {{historyDateTo}}
+            <button (click)="historyDateTo='';applyDateFilter()">×</button>
+          </span>
+          <span class="ftag" *ngIf="historySector">
+            🏭 {{historySector}}
+            <button (click)="historySector='';applyDateFilter()">×</button>
+          </span>
+          <span class="fcount">{{filteredHistory.length}} / {{history.length}} résultat(s)</span>
+        </div>
+      </div>
+
+      <!-- Grille cartes historique -->
+      <div class="hgrid" *ngIf="!historyLoading && filteredHistory.length>0">
+        <div class="hcard2 zone-{{getHistoryZone(h)}}"
+             *ngFor="let h of filteredHistory; trackBy:trackById"
+             (click)="openHistoryModal(h)">
+          <div class="hc2-zone-bar"></div>
+          <div class="hc2-body">
+            <div class="hc2-head">
+              <div class="hc2-icon">{{getSectorIcon(h.sectorName)}}</div>
+              <div class="hc2-info">
+                <div class="hc2-name">{{h.equipmentName}}</div>
+                <div class="hc2-meta">
+                  <span>{{h.sectorName}}</span>
+                  <span class="hc2-dot">·</span>
+                  <span>{{h.calculatedAt|date:'dd/MM/yyyy'}}</span>
+                </div>
+              </div>
+              <span class="hc2-badge zone-{{getHistoryZone(h)}}">
+                {{getHistoryZone(h)==='green'?'🟢':getHistoryZone(h)==='yellow'?'🟡':'🔴'}}
+                {{getHistoryZone(h)==='green'?'Sobre':getHistoryZone(h)==='yellow'?'Standard':'Critique'}}
+              </span>
+            </div>
+            <div class="hc2-total">
+              <span class="hc2-total-v">{{h.total|number:'1.2-2'}}</span>
+              <span class="hc2-total-u">tCO₂e</span>
+            </div>
+            <div class="hc2-scopes">
+              <div class="hc2-scope" *ngIf="h.scope1 > 0">
+                <div class="hcs-label">
+                  <span class="hcs-tag s1">S1</span>
+                  <span class="hcs-name">Directes</span>
+                  <span class="hcs-val">{{h.scope1|number:'1.1-1'}} t</span>
+                </div>
+                <div class="hcs-bar">
+                  <div class="hcs-fill s1"
+                       [style.width.%]="h.total>0?(h.scope1/h.total)*100:0"></div>
+                </div>
+              </div>
+              <div class="hc2-scope" *ngIf="h.scope2 > 0">
+                <div class="hcs-label">
+                  <span class="hcs-tag s2">S2</span>
+                  <span class="hcs-name">Énergie</span>
+                  <span class="hcs-val">{{h.scope2|number:'1.1-1'}} t</span>
+                </div>
+                <div class="hcs-bar">
+                  <div class="hcs-fill s2"
+                       [style.width.%]="h.total>0?(h.scope2/h.total)*100:0"></div>
+                </div>
+              </div>
+              <div class="hc2-scope" *ngIf="h.scope3 > 0">
+                <div class="hcs-label">
+                  <span class="hcs-tag s3">S3</span>
+                  <span class="hcs-name">Chaîne</span>
+                  <span class="hcs-val">{{h.scope3|number:'1.1-1'}} t</span>
+                </div>
+                <div class="hcs-bar">
+                  <div class="hcs-fill s3"
+                       [style.width.%]="h.total>0?(h.scope3/h.total)*100:0"></div>
+                </div>
+              </div>
+            </div>
+            <div class="hc2-footer">
+              <span class="hc2-ai" *ngIf="h.aiRecommendationsJson">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" width="12" height="12">
+                  <path d="M12 2a10 10 0 1 0 10 10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                Analyse IA disponible
+              </span>
+              <span class="hc2-ai hc2-ai-none" *ngIf="!h.aiRecommendationsJson">
+                Analyse IA non générée
+              </span>
+              <span class="hc2-cta">
+                Voir détails
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.5" width="13" height="13">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hloading" *ngIf="historyLoading">
+        <span class="spin spin-dk"></span> Chargement…
+      </div>
+      <div class="empty-st" *ngIf="!historyLoading && filteredHistory.length===0">
+        <p>📭 {{history.length===0 ? 'Aucun calcul enregistré' : 'Aucun résultat pour ce filtre'}}</p>
+        <button class="btn btn-p" *ngIf="history.length===0" (click)="setView('welcome')">
+          ➕ Faire mon premier calcul
+        </button>
+      </div>
+      <div class="hpag" *ngIf="historyTotal>20">
+        <button class="btn btn-g" [disabled]="historyPage===0" (click)="prevPage()">← Précédent</button>
+        <span>Page {{historyPage+1}}</span>
+        <button class="btn btn-g"
+                [disabled]="(historyPage+1)*20>=historyTotal"
+                (click)="nextPage()">Suivant →</button>
+      </div>
+
+      <!-- MODALE DÉTAIL HISTORIQUE -->
+      <div class="modal-overlay" *ngIf="modalHistory" (click)="closeModal()">
+        <div class="modal2" (click)="$event.stopPropagation()">
+          <div class="m2-head zone-{{getHistoryZone(modalHistory)}}">
+            <div class="m2-head-left">
+              <div class="m2-head-icon">{{getSectorIcon(modalHistory.sectorName)}}</div>
+              <div>
+                <div class="m2-head-eq">{{modalHistory.equipmentName}}</div>
+                <div class="m2-head-meta">
+                  {{modalHistory.sectorName}} · {{modalHistory.calculatedAt|date:'dd MMMM yyyy'}}
+                  · {{modalHistory.quantity}} unité(s)
+                </div>
+              </div>
+            </div>
+            <div class="m2-head-right">
+              <div class="m2-total-v">{{modalHistory.total|number:'1.2-2'}}</div>
+              <div class="m2-total-u">tCO₂e</div>
+              <div class="m2-zone-lbl">
+                {{getHistoryZone(modalHistory)==='green'?'🟢 Zone sobre':
+                  getHistoryZone(modalHistory)==='yellow'?'🟡 Zone standard':'🔴 Zone critique'}}
+              </div>
+            </div>
+            <button class="m2-close" (click)="closeModal()">✕</button>
+          </div>
+          <div class="m2-body">
+            <div class="m2-kpis">
+              <div class="m2-kpi s1">
+                <div class="m2k-icon">🔥</div>
+                <div class="m2k-label">Scope 1</div>
+                <div class="m2k-val">{{modalHistory.scope1|number:'1.2-2'}}</div>
+                <div class="m2k-unit">tCO₂e</div>
+                <div class="m2k-desc">Émissions directes</div>
+                <div class="m2k-bar">
+                  <div [style.width.%]="modalHistory.total>0?(modalHistory.scope1/modalHistory.total)*100:0">
+                  </div>
+                </div>
+              </div>
+              <div class="m2-kpi s2">
+                <div class="m2k-icon">⚡</div>
+                <div class="m2k-label">Scope 2</div>
+                <div class="m2k-val">{{modalHistory.scope2|number:'1.2-2'}}</div>
+                <div class="m2k-unit">tCO₂e</div>
+                <div class="m2k-desc">Énergie achetée</div>
+                <div class="m2k-bar">
+                  <div [style.width.%]="modalHistory.total>0?(modalHistory.scope2/modalHistory.total)*100:0">
+                  </div>
+                </div>
+              </div>
+              <div class="m2-kpi s3">
+                <div class="m2k-icon">🔗</div>
+                <div class="m2k-label">Scope 3</div>
+                <div class="m2k-val">{{modalHistory.scope3|number:'1.2-2'}}</div>
+                <div class="m2k-unit">tCO₂e</div>
+                <div class="m2k-desc">Chaîne de valeur</div>
+                <div class="m2k-bar">
+                  <div [style.width.%]="modalHistory.total>0?(modalHistory.scope3/modalHistory.total)*100:0">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="m2-split" *ngIf="modalHistory.total>0">
+              <div class="m2s-label">Répartition des émissions</div>
+              <div class="m2s-bar">
+                <div class="m2s-s1"
+                     [style.width.%]="(modalHistory.scope1/modalHistory.total)*100"
+                     title="Scope 1"></div>
+                <div class="m2s-s2"
+                     [style.width.%]="(modalHistory.scope2/modalHistory.total)*100"
+                     title="Scope 2"></div>
+                <div class="m2s-s3"
+                     [style.width.%]="(modalHistory.scope3/modalHistory.total)*100"
+                     title="Scope 3"></div>
+              </div>
+              <div class="m2s-leg">
+                <span>
+                  <i class="l1"></i>S1 —
+                  {{(modalHistory.scope1/modalHistory.total*100)|number:'1.0-0'}}%
+                </span>
+                <span>
+                  <i class="l2"></i>S2 —
+                  {{(modalHistory.scope2/modalHistory.total*100)|number:'1.0-0'}}%
+                </span>
+                <span>
+                  <i class="l3"></i>S3 —
+                  {{(modalHistory.scope3/modalHistory.total*100)|number:'1.0-0'}}%
+                </span>
+              </div>
+            </div>
+            <ng-container *ngIf="getHistoryAiReco(modalHistory.id) as aiR">
+              <div class="m2-ai">
+                <div class="m2ai-head">
+                  <div class="m2ai-title">
+                    <span class="m2ai-bdg">🤖 Recommandations IA</span>
+                    <span class="m2ai-urg urg-{{aiR.urgency}}">
+                      {{getUrgencyLabel(aiR.urgency)}}
+                    </span>
+                  </div>
+                  <p class="m2ai-sum">{{aiR.summary}}</p>
+                </div>
+                <div class="m2ai-list">
+                  <div class="m2ai-rec pri-{{rec.priority}}"
+                       *ngFor="let rec of aiR.recommendations; let i=index">
+                    <div class="m2r-num">{{i+1}}</div>
+                    <div class="m2r-body">
+                      <div class="m2r-top">
+                        <span class="m2r-scope">{{getScopeLabel(rec.scope)}}</span>
+                        <span class="m2r-title">{{rec.title}}</span>
+                        <span class="m2r-gain" *ngIf="rec.estimatedGain">{{rec.estimatedGain}}</span>
+                      </div>
+                      <p class="m2r-desc">{{rec.description}}</p>
+                      <div class="m2r-foot">
+                        <span *ngIf="rec.source">📚 {{rec.source}}</span>
+                        <span *ngIf="rec.timeframe">⏱ {{rec.timeframe}}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="m2ai-foot">
+                  Sources : ADEME Base Carbone® 2024 · GHG Protocol · CORSIA ICAO
+                </div>
+              </div>
+            </ng-container>
+            <div class="m2-ai-empty"
+                 *ngIf="!getHistoryAiReco(modalHistory.id)
+                        && !isHistoryAiLoading(modalHistory.id)
+                        && !modalHistory.aiRecommendationsJson">
+              <div class="m2ae-ic">🤖</div>
+              <h4>Analyse IA non générée</h4>
+              <p>Obtenez des recommandations personnalisées basées sur les données de ce calcul.</p>
+              <button class="btn btn-p"
+                      (click)="loadHistoryAiRecommendations(modalHistory);$event.stopPropagation()">
+                ✨ Générer les recommandations IA
+              </button>
+            </div>
+            <div class="m2-ai-loading" *ngIf="isHistoryAiLoading(modalHistory.id)">
+              <span class="spin spin-dk"></span>
+              <span>L'IA analyse vos données…</span>
+            </div>
+            <div class="m2-actions">
+              <button class="btn btn-danger btn-sm"
+                      (click)="deleteHistoryEntry(modalHistory.id);closeModal()">
+                🗑 Supprimer
+              </button>
+              <button class="btn btn-p" (click)="closeModal()">Fermer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <!-- ═══════════════════════ VUE : ANALYTICS ═══════════════════════ -->
+    <ng-container *ngIf="activeView==='analytics'">
+      <header class="ph">
+        <div>
+          <h1>📈 Analytics</h1>
+          <p>Analyse complète de votre empreinte carbone · GHG Protocol · ADEME Base Carbone® v24</p>
+        </div>
+      </header>
+      <div class="an-empty" *ngIf="!analytics.hasData">
+        <div class="ae-ic">🌱</div>
+        <h2>Aucune donnée à analyser</h2>
+        <p>Réalisez votre premier calcul pour débloquer vos graphiques.</p>
+        <button class="btn btn-p" (click)="setView('welcome')">Faire un calcul →</button>
+      </div>
+      <ng-container *ngIf="analytics.hasData">
+        <section class="kgrid">
+          <div class="kcard">
+            <div class="kc-top">
+              <span class="kc-ic kc-ic-g">🌍</span>
+              <span class="kc-trend">cumul</span>
+            </div>
+            <div class="kc-val">{{analytics.totalEmissions|number:'1.1-1'}}<small>tCO₂e</small></div>
+            <div class="kc-lbl">Émissions totales</div>
+          </div>
+          <div class="kcard">
+            <div class="kc-top"><span class="kc-ic kc-ic-b">🧮</span></div>
+            <div class="kc-val">{{historyTotal|number}}</div>
+            <div class="kc-lbl">Calculs réalisés</div>
+          </div>
+          <div class="kcard">
+            <div class="kc-top"><span class="kc-ic kc-ic-p">📊</span></div>
+            <div class="kc-val">{{analytics.avgPerCalc|number:'1.1-1'}}<small>tCO₂e</small></div>
+            <div class="kc-lbl">Moyenne par calcul</div>
+          </div>
+          <div class="kcard">
+            <div class="kc-top">
+              <span class="kc-ic kc-ic-ok">🟢</span>
+              <span class="kc-trend kc-up" *ngIf="analytics.greenRatio>=50">bon</span>
+            </div>
+            <div class="kc-val">{{analytics.greenRatio|number:'1.0-0'}}<small>%</small></div>
+            <div class="kc-lbl">Part en zone verte</div>
+          </div>
+        </section>
+        <section class="agrid">
+          <div class="acard">
+            <div class="acard-h">
+              <div>
+                <h2>Évolution des émissions</h2>
+                <span>8 dernières semaines · tCO₂e</span>
+              </div>
+              <div class="leg-inline"><i class="dot-g"></i> Total carbone</div>
+            </div>
+            <svg class="trend-svg" viewBox="0 0 720 240"
+                 preserveAspectRatio="none" role="img">
+              <defs>
+                <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0e7c4a" stop-opacity=".22"/>
+                  <stop offset="100%" stop-color="#0e7c4a" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="grid">
+                <line *ngFor="let t of analytics.trend.yTicks"
+                      x1="44" [attr.y1]="t.y" x2="704" [attr.y2]="t.y"/>
+                <text *ngFor="let t of analytics.trend.yTicks"
+                      x="38" [attr.y]="t.y+4" text-anchor="end">
+                  {{t.v|number:'1.0-0'}}
+                </text>
+              </g>
+              <path [attr.d]="analytics.trend.area" fill="url(#trendFill)"/>
+              <path [attr.d]="analytics.trend.line" class="trend-line"/>
+              <g class="dots">
+                <circle *ngFor="let d of analytics.trend.dots"
+                        [attr.cx]="d.x" [attr.cy]="d.y" r="3.5"/>
+              </g>
+              <g class="xlabels">
+                <text *ngFor="let d of analytics.trend.dots"
+                      [attr.x]="d.x" y="232" text-anchor="middle">{{d.label}}</text>
+              </g>
+            </svg>
+          </div>
+          <div class="acard">
+            <div class="acard-h">
+              <div>
+                <h2>Répartition par scope</h2>
+                <span>Cumul de tous vos calculs</span>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <svg class="donut-svg" viewBox="0 0 160 160" role="img">
+                <g transform="rotate(-90 80 80)">
+                  <circle cx="80" cy="80" r="58" fill="none"
+                          stroke="#eef2f0" stroke-width="20"/>
+                  <circle *ngFor="let s of analytics.donut.segments"
+                          cx="80" cy="80" r="58" fill="none"
+                          [attr.stroke]="s.color" stroke-width="20"
+                          [attr.stroke-dasharray]="s.dash"
+                          [attr.stroke-dashoffset]="s.offset"
+                          class="donut-seg"/>
+                </g>
+                <text x="80" y="74" text-anchor="middle" class="donut-c-v">
+                  {{analytics.donut.total|number:'1.0-0'}}
+                </text>
+                <text x="80" y="92" text-anchor="middle" class="donut-c-l">tCO₂e</text>
+              </svg>
+              <div class="donut-leg">
+                <div class="dl-row">
+                  <i style="background:#f59e0b"></i>
+                  <span>Scope 1</span>
+                  <b>{{analytics.donut.pct1|number:'1.0-0'}}%</b>
+                </div>
+                <div class="dl-row">
+                  <i style="background:#3b82f6"></i>
+                  <span>Scope 2</span>
+                  <b>{{analytics.donut.pct2|number:'1.0-0'}}%</b>
+                </div>
+                <div class="dl-row">
+                  <i style="background:#8b5cf6"></i>
+                  <span>Scope 3</span>
+                  <b>{{analytics.donut.pct3|number:'1.0-0'}}%</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="agrid">
+          <div class="acard">
+            <div class="acard-h">
+              <div>
+                <h2>Secteurs les plus utilisés</h2>
+                <span>Total cumulé · tCO₂e</span>
+              </div>
+            </div>
+            <div class="bars">
+              <div class="bar-row" *ngFor="let s of analytics.sectors">
+                <div class="bar-lbl"><span class="bar-ic">{{s.icon}}</span>{{s.name}}</div>
+                <div class="bar-track">
+                  <div class="bar-fill" [style.width.%]="s.pct"></div>
+                </div>
+                <div class="bar-val">{{s.total|number:'1.1-1'}}</div>
+              </div>
+            </div>
+          </div>
+          <div class="acard">
+            <div class="acard-h">
+              <div>
+                <h2>Niveaux d'impact</h2>
+                <span>Répartition de vos {{historyTotal}} calculs</span>
+              </div>
+            </div>
+            <div class="zsbar">
+              <div class="zs-g" [style.flex]="analytics.greenCount||0.001"></div>
+              <div class="zs-y" [style.flex]="analytics.yellowCount||0.001"></div>
+              <div class="zs-r" [style.flex]="analytics.redCount||0.001"></div>
+            </div>
+            <div class="zs-leg">
+              <div class="zsl">
+                <span class="zsl-d g"></span>
+                <span>🟢 Faible impact</span>
+                <b>{{analytics.greenCount}} calculs</b>
+              </div>
+              <div class="zsl">
+                <span class="zsl-d y"></span>
+                <span>🟡 Impact moyen</span>
+                <b>{{analytics.yellowCount}} calculs</b>
+              </div>
+              <div class="zsl">
+                <span class="zsl-d r"></span>
+                <span>🔴 Impact élevé</span>
+                <b>{{analytics.redCount}} calculs</b>
+              </div>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+    </ng-container>
+
+    <!-- ═══════════════════════ VUE : PROFIL ═══════════════════════ -->
+    <ng-container *ngIf="activeView==='profile'">
+      <div class="profile-header">
+        <div class="profile-title">
+          <h1>👤 Mon profil</h1>
+          <p>Gérez vos informations personnelles et sécurisez votre compte</p>
+        </div>
+      </div>
+      <div class="profile-grid">
+
+        <!-- Carte identité -->
+        <div class="profile-card identity-card">
+          <div class="card-header">
+            <div class="card-icon">🆔</div>
+            <h3>Identité</h3>
+            <button class="edit-btn" (click)="enableProfileEdit()" *ngIf="!profileEditing">
+              ✏️ Modifier
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="avatar-large">
+              <span>{{ getInitials(currentUser.name || '') }}</span>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Nom complet</div>
+              <div class="info-value">{{ currentUser.name || '—' }}</div>
+            </div>
+            <div class="info-row">
+              <div class="info-label">Adresse email</div>
+              <div class="info-value">{{ currentUser.emailContact }}</div>
+            </div>
+            <div class="info-row" *ngIf="currentUser.companyName">
+              <div class="info-label">🏢 Entreprise</div>
+              <div class="info-value">{{ currentUser.companyName }}</div>
+            </div>
+            <div class="role-badge" [class.admin]="currentUser.role === 'ADMIN'">
+              {{ currentUser.role === 'ADMIN' ? 'Administrateur' : 'Utilisateur' }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="profile-card stats-card">
+          <div class="card-header">
+            <div class="card-icon">📊</div>
+            <h3>Statistiques</h3>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value">{{ historyTotal }}</div>
+              <div class="stat-label">Calculs réalisés</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ sectors.length }}</div>
+              <div class="stat-label">Secteurs disponibles</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ analytics.greenCount }}</div>
+              <div class="stat-label">🟢 Zones vertes</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ analytics.redCount }}</div>
+              <div class="stat-label">🔴 Zones critiques</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire édition -->
+        <div class="profile-card edit-card" *ngIf="profileEditing">
+          <div class="card-header">
+            <div class="card-icon">✏️</div>
+            <h3>Modifier mes informations</h3>
+          </div>
+          <div class="card-body">
+            <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+              <div class="form-group">
+                <label>Nom complet</label>
+                <input formControlName="name" type="text">
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input formControlName="emailContact" type="email">
+              </div>
+              <div class="form-group">
+                <label>Entreprise</label>
+                <input formControlName="companyName" type="text">
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-secondary"
+                        (click)="cancelProfileEdit()">Annuler</button>
+                <button type="submit" class="btn-primary"
+                        [disabled]="profileLoading || profileForm.invalid">
+                  {{ profileLoading ? 'Enregistrement...' : 'Sauvegarder' }}
+                </button>
+              </div>
+              <div class="alert alert-success" *ngIf="profileMessage">{{ profileMessage }}</div>
+              <div class="alert alert-error" *ngIf="profileError">{{ profileError }}</div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sécurité -->
+        <div class="profile-card security-card">
+          <div class="card-header">
+            <div class="card-icon">🔒</div>
+            <h3>Sécurité</h3>
+          </div>
+          <div class="card-body">
+            <p class="security-hint">
+              Changez votre mot de passe régulièrement pour protéger votre compte.
+            </p>
+            <button class="btn-change-password"
+                    (click)="requestPasswordReset()"
+                    [disabled]="pwdResetLoading">
+              {{ pwdResetLoading ? 'Envoi en cours...' : '📧 Changer mon mot de passe' }}
+            </button>
+            <div class="info-message" *ngIf="pwdResetMessage">{{ pwdResetMessage }}</div>
+            <div class="error-message" *ngIf="pwdResetError">{{ pwdResetError }}</div>
+          </div>
+        </div>
+
+        <!-- Astuce -->
+        <div class="profile-card tip-card">
+          <div class="card-header">
+            <div class="card-icon">💡</div>
+            <h3>Astuce EcoPulse</h3>
+          </div>
+          <div class="card-body">
+            <p>Plus vous réalisez de calculs, plus vos recommandations IA deviennent précises !</p>
+            <div class="tip-icon">🌿</div>
+          </div>
+        </div>
+
+      </div>
+    </ng-container>
+
+  </main>
+
+  <app-chatbot></app-chatbot>
+</div>

@@ -1,0 +1,209 @@
+<!-- features.component.html — contenu renouvelé -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">Eco<span>Pulse</span></span>
+    </a>
+    <div class="nav-links">
+    <a routerLink="/features">Fonctionnalités</a>
+      <a routerLink="/propos">À propos</a>
+      <a routerLink="/contact">Contact</a>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-outline" (click)="navigateToRegister()">Connexion</button>
+      <button class="btn-primary" (click)="navigateToRegister()">Commencer</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Plateforme carbone nouvelle génération
+        </div>
+        <h1>Des outils <span class="gradient-text">puissants</span><br>pour décarboner votre activité</h1>
+        <p class="hero-description">
+          EcoPulse centralise la collecte, l'analyse et le pilotage de vos données carbone pour une stratégie climatique ambitieuse et conforme.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary btn-large" (click)="scrollToDemo()">
+            Explorer les fonctionnalités
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ÉTAPES -->
+  <section class="how-it-works">
+    <div class="section-container">
+      <div class="section-eyebrow">Prise en main rapide</div>
+      <h2 class="section-title">Opérationnel en quelques minutes,<br>des résultats durables</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon">🔗</div>
+          <h3>Connectez vos sources</h3>
+          <p>Importez vos données via fichiers Excel, API ou connecteurs natifs (ERP, comptabilité, IoT).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon">🧮</div>
+          <h3>Calculez automatiquement</h3>
+          <p>Notre moteur applique les facteurs d'émission ADEME & IPCC pour chaque scope en temps réel.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon">🎯</div>
+          <h3>Agissez et suivez vos objectifs</h3>
+          <p>Définissez vos trajectoires de réduction, suivez vos KPIs et partagez vos progrès.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FONCTIONNALITÉS DÉTAILLÉES -->
+  <section class="features-list">
+    <div class="section-container">
+      <div class="section-eyebrow">Fonctionnalités clés</div>
+      <h2 class="section-title">Tout ce qu'il faut pour piloter<br>votre stratégie bas-carbone</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🔌</div>
+          <h3>Collecte automatisée</h3>
+          <p>Connecteurs natifs avec vos outils métier pour alimenter votre bilan carbone sans ressaisie manuelle.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📐</div>
+          <h3>Moteur de calcul conforme</h3>
+          <p>Facteurs d'émission actualisés (ADEME, IPCC, DEFRA) appliqués automatiquement selon votre secteur.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🤖</div>
+          <h3>IA de réduction</h3>
+          <p>Algorithmes prédictifs qui identifient vos leviers de décarbonation les plus rentables et les plus rapides.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🗺️</div>
+          <h3>Trajectoire personnalisée</h3>
+          <p>Construisez votre plan de transition aligné sur les accords de Paris et les objectifs SBTi.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📋</div>
+          <h3>Reporting CSRD & Bilan GES</h3>
+          <p>Générez automatiquement vos rapports réglementaires conformes aux directives européennes en vigueur.</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">👥</div>
+          <h3>Collaboration d'équipe</h3>
+          <p>Assignez des responsabilités, suivez les contributions de chaque département et partagez vos résultats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÉMO -->
+  <section class="demo-section" id="demo-section">
+    <div class="section-container">
+      <div class="demo-header">
+        <span class="section-eyebrow">Démonstration</span>
+        <h2 class="section-title">EcoPulse en action</h2>
+        <p class="demo-subtitle">Découvrez comment connecter vos données, calculer votre bilan et définir votre trajectoire de réduction.</p>
+      </div>
+
+      <div class="demo-video-container">
+        <video class="demo-video" controls poster="assets/demo-poster.jpg">
+          <source src="assets/demo-ecopulse.mp4" type="video/mp4">
+          Votre navigateur ne supporte pas la lecture vidéo.
+        </video>
+        <div class="demo-video-caption">
+          <p>📌 Vidéo de démonstration — cliquez sur "Plein écran" pour mieux visualiser.</p>
+        </div>
+      </div>
+
+      <div class="demo-features-badge">
+        <span class="badge-demo">✓ Collecte automatisée</span>
+        <span class="badge-demo">✓ Calcul Scope 1,2,3</span>
+        <span class="badge-demo">✓ Plan de réduction IA</span>
+        <span class="badge-demo">✓ Export CSRD</span>
+      </div>
+    </div>
+    <div class="wave-bottom wave-bottom--gray">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,0 C480,80 960,0 1440,60 L1440,80 L0,80 Z" fill="#f9fafb"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="section-container cta-inner">
+      <div class="cta-icon-big">🌍</div>
+      <h2>Commencez votre transition dès aujourd'hui</h2>
+      <p>Rejoignez +3 100 organisations engagées dans la décarbonation.</p>
+      <div class="cta-buttons">
+        <button class="btn-primary btn-large" (click)="navigateToRegister()">
+          Démarrer gratuitement
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-outline-light btn-large" (click)="navigateToContact()">
+          Demander une démo
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🌿 EcoPulse</div>
+      <p>Piloter la décarbonation, simplement.</p>
+      <div class="footer-certs">
+        <span>ISO 14064</span>
+        <span>GHG Protocol</span>
+        <span>SBTi</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Produit</h4>
+        <a routerLink="/features">Fonctionnalités</a>
+        <a href="#">Tarifs</a>
+        <a href="#">Intégrations</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <a routerLink="/propos">À propos</a>
+        <a href="#">Documentation</a>
+        <a href="#">Cas clients</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">RGPD</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 EcoPulse — X&V Electronics · Fait avec 💚 pour la planète</p>
+  </div>
+</footer>

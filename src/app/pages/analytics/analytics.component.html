@@ -1,0 +1,136 @@
+<div class="analytics-container">
+  
+  <!-- EN-TÊTE -->
+  <div class="analytics-header">
+    <div>
+      <h1>📊 Analyses & Classements</h1>
+      <p>Consultez vos performances carbone par secteur et suivez votre progression</p>
+    </div>
+  </div>
+
+  <!-- CHARGEMENT / VIDE -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Chargement des analyses...</p>
+  </div>
+
+  <div *ngIf="!loading && historyCalcs.length === 0" class="an-empty">
+    <div class="ae-ic">📭</div>
+    <h2>Aucune donnée disponible</h2>
+    <p>Commencez par réaliser des calculs d'empreinte carbone pour voir apparaître vos statistiques sectorielles.</p>
+    <button class="btn btn-p" (click)="goToCalculator()">➕ Faire mon premier calcul</button>
+  </div>
+
+  <div *ngIf="!loading && historyCalcs.length > 0">
+    
+    <!-- 3 KPI principaux -->
+    <div class="kgrid">
+      <div class="kcard">
+        <div class="kc-top">
+          <div class="kc-ic kc-ic-g">🌿</div>
+          <span class="kc-trend">Total</span>
+        </div>
+        <div class="kc-val">{{ totalCalculs }} <small>calculs</small></div>
+        <div class="kc-lbl">Calculs réalisés (tous secteurs)</div>
+      </div>
+      <div class="kcard">
+        <div class="kc-top">
+          <div class="kc-ic kc-ic-b">⚡</div>
+          <span class="kc-trend">Cumul</span>
+        </div>
+        <div class="kc-val">{{ totalEmissions | number:'1.0-0' }} <small>tCO₂e</small></div>
+        <div class="kc-lbl">Émissions totales cumulées</div>
+      </div>
+      <div class="kcard">
+        <div class="kc-top">
+          <div class="kc-ic kc-ic-p">🎯</div>
+          <span class="kc-trend">Moyenne</span>
+        </div>
+        <div class="kc-val">{{ moyenneParCalcul | number:'1.0-0' }} <small>tCO₂e</small></div>
+        <div class="kc-lbl">Empreinte moyenne par calcul</div>
+      </div>
+    </div>
+
+    <!-- GRAPHIQUE : Classement par nombre de calculs -->
+    <div class="acard">
+      <div class="acard-h">
+        <h2>🏆 Secteurs les plus calculés</h2>
+        <span>Classement par fréquence d'utilisation</span>
+      </div>
+      <div class="bars">
+        <div *ngFor="let stat of classementFrequence; trackBy: trackBySector" class="bar-row">
+          <div class="bar-lbl">
+            <span class="bar-ic">{{ getSectorIcon(stat.sectorName) }}</span>
+            <span class="bar-name">{{ stat.sectorName }}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="stat.percentFreq"></div>
+          </div>
+          <div class="bar-val">{{ stat.count }} calcul{{ stat.count > 1 ? 's' : '' }}</div>
+        </div>
+        <div *ngIf="classementFrequence.length === 0" class="bar-empty">
+          Aucun calcul sectoriel enregistré.
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAPHIQUE : Classement par émissions totales -->
+    <div class="acard">
+      <div class="acard-h">
+        <h2>🌍 Secteurs les plus émetteurs</h2>
+        <span>Classement par émissions totales (tCO₂e cumulées)</span>
+      </div>
+      <div class="bars">
+        <div *ngFor="let stat of classementEmissions; trackBy: trackBySector" class="bar-row">
+          <div class="bar-lbl">
+            <span class="bar-ic">{{ getSectorIcon(stat.sectorName) }}</span>
+            <span class="bar-name">{{ stat.sectorName }}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="stat.percentEmissions"></div>
+          </div>
+          <div class="bar-val">{{ stat.totalEmissions | number:'1.1-1' }} t</div>
+        </div>
+        <div *ngIf="classementEmissions.length === 0" class="bar-empty">
+          Aucune donnée d'émission disponible.
+        </div>
+      </div>
+    </div>
+
+    <!-- Analyse détaillée : émissions par scope pour le secteur le plus émetteur (facultatif) -->
+    <div class="acard" *ngIf="topSector">
+      <div class="acard-h">
+        <h2>🔍 Zoom sur le secteur le plus émetteur</h2>
+        <span>{{ topSector.sectorName }} — Détail des scopes</span>
+      </div>
+      <div class="donut-wrap">
+        <div class="donut-svg">
+          <svg viewBox="0 0 42 42" width="160" height="160">
+            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#e5e7eb" stroke-width="3"></circle>
+            <circle class="donut-seg" cx="21" cy="21" r="15.915" fill="transparent"
+                    stroke="#E07B2A" stroke-width="3"
+                    stroke-dasharray="{{ scope1Dash }}" stroke-dashoffset="0"></circle>
+            <circle class="donut-seg" cx="21" cy="21" r="15.915" fill="transparent"
+                    stroke="#2563EB" stroke-width="3"
+                    stroke-dasharray="{{ scope2Dash }}" stroke-dashoffset="0"></circle>
+            <circle class="donut-seg" cx="21" cy="21" r="15.915" fill="transparent"
+                    stroke="#7C3AED" stroke-width="3"
+                    stroke-dasharray="{{ scope3Dash }}" stroke-dashoffset="0"></circle>
+            <text x="21" y="21" class="donut-c-v" text-anchor="middle" dominant-baseline="middle"
+                  font-size="7" fill="#1f2937">
+              {{ topSector.totalEmissions | number:'1.0-0' }}
+            </text>
+            <text x="21" y="27" class="donut-c-l" text-anchor="middle" dominant-baseline="middle"
+                  font-size="2.5" fill="#6b7280">tCO₂e</text>
+          </svg>
+        </div>
+        <div class="donut-leg">
+          <div class="dl-row"><i style="background:#E07B2A"></i><span>Scope 1</span><b>{{ topSector.scope1 | number:'1.1-1' }} t</b></div>
+          <div class="dl-row"><i style="background:#2563EB"></i><span>Scope 2</span><b>{{ topSector.scope2 | number:'1.1-1' }} t</b></div>
+          <div class="dl-row"><i style="background:#7C3AED"></i><span>Scope 3</span><b>{{ topSector.scope3 | number:'1.1-1' }} t</b></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

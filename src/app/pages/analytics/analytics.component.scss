@@ -1,0 +1,375 @@
+.analytics-container {
+  padding: 28px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+// ============================================================
+// EN-TÊTE
+// ============================================================
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+  
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--tx);
+    margin-bottom: 6px;
+  }
+  
+  p {
+    font-size: 13px;
+    color: var(--tx3);
+  }
+}
+
+// ============================================================
+// MESSAGE VIDE
+// ============================================================
+.an-empty {
+  text-align: center;
+  padding: 60px 24px;
+  background: var(--surf);
+  border: 1px dashed var(--bdr2);
+  border-radius: 20px;
+  margin-bottom: 20px;
+  
+  .ae-ic {
+    font-size: 50px;
+    margin-bottom: 16px;
+  }
+  
+  h2 {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 12px 0 8px;
+    color: var(--tx);
+  }
+  
+  p {
+    font-size: 14px;
+    color: var(--tx3);
+    max-width: 420px;
+    margin: 0 auto 18px;
+    line-height: 1.6;
+  }
+}
+
+// ============================================================
+// CHARGEMENT
+// ============================================================
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--bdr);
+    border-top-color: var(--g4);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: var(--tx3);
+    font-size: 14px;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================================================
+// GRILLE KPI
+// ============================================================
+.kgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+  
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kcard {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 20px;
+  padding: 20px 22px;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+  }
+}
+
+.kc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.kc-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  
+  &.kc-ic-g { background: var(--g8); }
+  &.kc-ic-b { background: var(--scope2-bg); }
+  &.kc-ic-p { background: var(--scope3-bg); }
+}
+
+.kc-trend {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tx3);
+  background: var(--bg);
+  padding: 4px 12px;
+  border-radius: 40px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.kc-val {
+  font-size: 32px;
+  font-weight: 900;
+  font-family: 'DM Mono', monospace;
+  line-height: 1;
+  
+  small {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--tx3);
+    margin-left: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+}
+
+.kc-lbl {
+  font-size: 12px;
+  color: var(--tx3);
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+// ============================================================
+// GRILLE GRAPHIQUES
+// ============================================================
+.acard {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 24px;
+  padding: 22px 24px;
+  transition: all 0.2s ease;
+  margin-bottom: 24px;
+  
+  &:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  }
+}
+
+.acard-h {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--g7);
+  
+  h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--tx);
+    margin-bottom: 4px;
+  }
+  
+  span {
+    font-size: 12px;
+    color: var(--tx3);
+    display: block;
+  }
+}
+
+// ============================================================
+// BAR CHART (GRAPHIQUE À BARRES)
+// ============================================================
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 80px;
+  align-items: center;
+  gap: 14px;
+  
+  @media (max-width: 560px) {
+    grid-template-columns: 110px 1fr 70px;
+    gap: 10px;
+  }
+}
+
+.bar-lbl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tx2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
+  .bar-ic {
+    font-size: 18px;
+    flex: none;
+  }
+  
+  .bar-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.bar-track {
+  height: 12px;
+  background: var(--bg);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--g4), var(--g5));
+  transition: width 0.8s ease;
+}
+
+.bar-val {
+  font-size: 13px;
+  font-weight: 800;
+  font-family: 'DM Mono', monospace;
+  color: var(--g4);
+  text-align: right;
+}
+
+.bar-empty {
+  text-align: center;
+  padding: 30px;
+  color: var(--tx3);
+  font-size: 13px;
+}
+
+// ============================================================
+// DONUT CHART (SECTEUR TOP)
+// ============================================================
+.donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.donut-svg {
+  width: 160px;
+  height: 160px;
+  flex: none;
+}
+
+.donut-seg {
+  transition: stroke-dashoffset 0.8s ease;
+}
+
+.donut-c-v {
+  font-size: 26px;
+  font-weight: 900;
+  font-family: 'DM Mono', monospace;
+  fill: var(--tx);
+}
+
+.donut-c-l {
+  font-size: 11px;
+  fill: var(--tx3);
+  font-weight: 600;
+}
+
+.donut-leg {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 140px;
+}
+
+.dl-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--tx2);
+  
+  i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex: none;
+  }
+  
+  span {
+    flex: 1;
+  }
+  
+  b {
+    font-weight: 800;
+    font-family: 'DM Mono', monospace;
+  }
+}
+
+// ============================================================
+// BOUTON
+// ============================================================
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  
+  &-p {
+    background: var(--g4);
+    color: white;
+    
+    &:hover {
+      background: var(--g3);
+      transform: translateY(-2px);
+    }
+  }
+}

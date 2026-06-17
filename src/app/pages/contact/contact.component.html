@@ -1,0 +1,161 @@
+<!-- contact.component.html — contenu renouvelé -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">Eco<span>Pulse</span></span>
+    </a>
+    <div class="nav-links">
+      <a routerLink="/features">Fonctionnalités</a>
+      <a routerLink="/propos">À propos</a>
+      <a routerLink="/contact">Contact</a>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn-outline" (click)="navigateToRegister()">Connexion</button>
+      <button class="btn-primary" (click)="navigateToRegister()">Commencer</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="contact-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Parlons de votre projet carbone
+        </div>
+        <h1>Ensemble, <span class="gradient-text">construisons</span><br>votre stratégie climat</h1>
+        <p class="hero-description">
+          Nos experts carbone vous accompagnent de la première mesure jusqu'à l'atteinte de vos objectifs de neutralité.
+        </p>
+      </div>
+    </div>
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="contact-form-section">
+    <div class="section-container">
+      <div class="form-card">
+        <div class="form-header">
+          <div class="form-icon">🌿</div>
+          <h2>Envoyez-nous votre demande</h2>
+          <p>Un expert vous répond sous 24 h ouvrées</p>
+        </div>
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Nom complet <span class="required">*</span></label>
+              <input type="text" id="name" formControlName="name" placeholder="Marie Dupont">
+              <div class="error-message" *ngIf="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+                Le nom est requis (min. 2 caractères)
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email professionnel <span class="required">*</span></label>
+              <input type="email" id="email" formControlName="email" placeholder="marie@entreprise.com">
+              <div class="error-message" *ngIf="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+                Email valide requis
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company">Entreprise</label>
+              <input type="text" id="company" formControlName="phone" placeholder="Nom de votre organisation">
+            </div>
+            <div class="form-group">
+              <label for="subject">Objet de la demande <span class="required">*</span></label>
+              <select id="subject" formControlName="subject">
+                <option value="">-- Sélectionnez un objet --</option>
+                <option value="Démo personnalisée">Démo personnalisée</option>
+                <option value="Audit carbone">Audit carbone initial</option>
+                <option value="Tarifs & offres">Tarifs & offres</option>
+                <option value="Intégration technique">Intégration technique</option>
+                <option value="Partenariat">Partenariat</option>
+                <option value="Autre">Autre</option>
+              </select>
+              <div class="error-message" *ngIf="contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched">
+                Veuillez sélectionner un objet
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="message">Décrivez votre projet <span class="required">*</span></label>
+            <textarea id="message" formControlName="message" rows="5" placeholder="Secteur d'activité, taille de l'organisation, objectifs de réduction, calendrier..."></textarea>
+            <div class="error-message" *ngIf="contactForm.get('message')?.invalid && contactForm.get('message')?.touched">
+              Le message est requis (min. 10 caractères)
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn-primary btn-large" [disabled]="isSubmitting">
+              {{ isSubmitting ? 'Envoi en cours...' : 'Envoyer ma demande' }}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="contact-email-info">
+            <span class="email-icon">📧</span>
+            <span>Ou écrivez-nous directement à :</span>
+            <strong>experts@ecopulse.io</strong>
+          </div>
+
+          <div class="alert-success" *ngIf="successMessage">
+            <span>✅</span> {{ successMessage }}
+          </div>
+          <div class="alert-error" *ngIf="errorMessage">
+            <span>❌</span> {{ errorMessage }}
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🌿 EcoPulse</div>
+      <p>Piloter la décarbonation, simplement.</p>
+      <div class="footer-certs">
+        <span>ISO 14064</span>
+        <span>GHG Protocol</span>
+        <span>SBTi</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Produit</h4>
+        <a routerLink="/features">Fonctionnalités</a>
+        <a href="#">Tarifs</a>
+        <a href="#">Intégrations</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <a routerLink="/propos">À propos</a>
+        <a routerLink="/contact">Contact</a>
+        <a href="#">Cas clients</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">RGPD</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 EcoPulse — X&V Electronics · Fait avec 💚 pour la planète</p>
+  </div>
+</footer>

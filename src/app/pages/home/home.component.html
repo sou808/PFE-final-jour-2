@@ -1,0 +1,272 @@
+<!-- home.component.html -->
+<div class="welcome-frame" *ngIf="showWelcome">
+  <div class="welcome-content">
+    <div class="welcome-icon">🌿</div>
+    <h1 class="welcome-title">Bienvenue sur EcoPulse</h1>
+    <p class="welcome-subtitle">Votre partenaire pour un avenir plus durable.</p>
+    <div class="welcome-loader">
+      <div class="loader-bar"></div>
+    </div>
+    <p class="welcome-loading-text">Chargement en cours..</p>
+  </div>
+</div>
+
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">Eco<span>Pulse</span></span>
+    </a>
+    
+    <div class="nav-links">
+      <a routerLink="/features">Fonctionnalités</a>
+      <a routerLink="/about">À propos</a>
+      <a href="#contact">Contact</a>
+    </div>
+    
+    <div class="nav-buttons">
+      <button class="btn-outline" (click)="navigateToRegister()">Connexion</button>
+      <button class="btn-primary" (click)="navigateToRegister()">Commencer</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg-gradient"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Bilan GES certifié
+        </div>
+        
+        <h1>
+          Pilotez votre<br>
+          empreinte <span class="gradient-text">carbone</span><br>
+          avec précision
+        </h1>
+        
+        <p>
+          Analysez et réduisez vos émissions GES selon les référentiels
+          ISO 14064 & GHG Protocol. Intelligence artificielle incluse.
+        </p>
+        
+        <div class="feature-pills">
+          <span>🤖 Analyse IA</span>
+          <span>📊 Suivi temps réel</span>
+          <span>📑 Rapports auto</span>
+          <span>✅ ISO 14064</span>
+        </div>
+        
+        <div class="hero-actions">
+          <button class="btn-primary btn-large" (click)="navigateToRegister()">
+            Commencer le calcul
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+          <button class="btn-outline btn-large" (click)="watchDemo()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/>
+            </svg>
+            Voir la démo
+          </button>
+        </div>
+      </div>
+      
+      <div class="hero-card">
+        <div class="card-header">
+          <span class="card-title">📊 Bilan Carbone — 2024</span>
+          <span class="live-badge">● LIVE</span>
+        </div>
+        
+        <div class="card-kpi">
+          <div>
+            <span class="kpi-label">ÉMISSIONS TOTALES</span>
+            <span class="kpi-value">{{ totalEmissions }} <small>tCO₂e</small></span>
+          </div>
+          <div class="trend-badge positive">
+            ↓ {{ reductionTrend }}%
+            <span>vs 2023</span>
+          </div>
+        </div>
+        
+        <!-- Courbe statique SVG -->
+        <div class="chart-container">
+          <svg class="emission-curve" viewBox="0 0 500 160" preserveAspectRatio="none">
+            <!-- Grille de fond -->
+            <line x1="0" y1="20" x2="500" y2="20" class="grid-line" />
+            <line x1="0" y1="55" x2="500" y2="55" class="grid-line" />
+            <line x1="0" y1="90" x2="500" y2="90" class="grid-line" />
+            <line x1="0" y1="125" x2="500" y2="125" class="grid-line" />
+            
+            <!-- Zone sous la courbe -->
+            <defs>
+              <linearGradient id="curveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color: #2ecc71; stop-opacity: 0.3" />
+                <stop offset="100%" style="stop-color: #2ecc71; stop-opacity: 0.0" />
+              </linearGradient>
+            </defs>
+            
+            <!-- Courbe d'émission statique -->
+            <path class="curve-line" d="M0,140 C40,100 80,85 120,95 C160,105 200,75 240,60 C280,45 320,55 360,65 C400,75 440,50 500,40" />
+            
+            <!-- Points sur la courbe -->
+            <circle cx="0" cy="140" r="4" class="curve-point" />
+            <circle cx="100" cy="92" r="4" class="curve-point" />
+            <circle cx="200" cy="78" r="4" class="curve-point" />
+            <circle cx="300" cy="54" r="4" class="curve-point" />
+            <circle cx="400" cy="66" r="4" class="curve-point" />
+            <circle cx="500" cy="40" r="5" class="curve-point curve-point-last" />
+            
+            <!-- Labels des mois -->
+            <text x="0" y="155" class="month-label">Jan</text>
+            <text x="100" y="155" class="month-label">Fév</text>
+            <text x="200" y="155" class="month-label">Mar</text>
+            <text x="300" y="155" class="month-label">Avr</text>
+            <text x="400" y="155" class="month-label">Mai</text>
+            <text x="490" y="155" class="month-label">Juin</text>
+          </svg>
+        </div>
+        
+        <div class="scope-list">
+          <div class="scope-item">
+            <span class="scope-dot scope-1"></span>
+            <span class="scope-label">Scope 1</span>
+            <div class="scope-bar">
+              <div class="scope-bar-fill" style="width: 45%"></div>
+            </div>
+            <span class="scope-value">{{ scopeData.scope1 }}t</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-dot scope-2"></span>
+            <span class="scope-label">Scope 2</span>
+            <div class="scope-bar">
+              <div class="scope-bar-fill" style="width: 22%"></div>
+            </div>
+            <span class="scope-value">{{ scopeData.scope2 }}t</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-dot scope-3"></span>
+            <span class="scope-label">Scope 3</span>
+            <div class="scope-bar">
+              <div class="scope-bar-fill" style="width: 75%"></div>
+            </div>
+            <span class="scope-value">{{ scopeData.scope3 }}t</span>
+          </div>
+        </div>
+        
+        <div class="cert-badges">
+          <span>ISO 14064</span>
+          <span>GHG Protocol</span>
+          <span>ADEME</span>
+          <span>CSRD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="features">
+    <div class="section-header">
+      <span class="section-tag">Éco-innovation</span>
+      <h2>Une plateforme complète pour piloter<br>votre neutralité carbone</h2>
+      <p>Tous les outils nécessaires pour mesurer, analyser et réduire vos émissions GES.</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card" [class.featured]="feature.highlight" *ngFor="let feature of features">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.desc }}</p>
+        <span class="feature-tag">{{ feature.tag }}</span>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="section-header">
+      <span class="section-tag">Témoignages</span>
+      <h2>Ce que nos clients disent d'EcoPulse</h2>
+    </div>
+    
+    <div class="testimonials-grid">
+      <div class="testimonial-card" [class.featured]="t.featured" *ngFor="let t of testimonials">
+        <div class="stars">
+          <span *ngFor="let star of [1,2,3,4,5]">★</span>
+        </div>
+        <p>"{{ t.text }}"</p>
+        <div class="author">
+          <div class="author-avatar">{{ t.name.charAt(0) }}</div>
+          <div>
+            <h4>{{ t.name }}</h4>
+            <span>{{ t.role }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-container">
+      <div class="cta-content">
+        <h2>Prêt à mesurer votre impact carbone ?</h2>
+        <p>Rejoignez +2 400 organisations qui font confiance à EcoPulse</p>
+      </div>
+      <div class="cta-buttons">
+        <button class="btn-primary btn-large" (click)="navigateToRegister()">
+          Démarrer gratuitement
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <a routerLink="/propos" class="btn-outline-light btn-large">
+  En savoir plus
+</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">🌿 EcoPulse</div>
+      <p>Piloter l'empreinte carbone intelligemment.</p>
+      <div class="footer-certs">
+        <span>ISO 14064</span>
+        <span>GHG Protocol</span>
+        <span>ADEME</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Produit</h4>
+        <a href="#">Fonctionnalités</a>
+        <a href="#">Tarifs</a>
+        <a href="#">API</a>
+      </div>
+      <div class="footer-col">
+        <h4>Ressources</h4>
+        <a routerLink="/about">À propos</a>
+        <a href="#">Documentation</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Légal</h4>
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">RGPD</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 EcoPulse — X&V Electronics · Fait avec 💚 pour la planète</p>
+  </div>
+</footer>
